@@ -3,6 +3,69 @@ document.addEventListener("DOMContentLoaded", () => {
   const activitySelect = document.getElementById("activity");
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
+  const themeToggle = document.getElementById("theme-toggle");
+
+  // Theme management
+  function initializeTheme() {
+    // Check for saved theme preference or default to light mode
+    const savedTheme = localStorage.getItem("theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+
+  function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+    
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+  }
+
+  // Event listener for theme toggle
+  themeToggle.addEventListener("click", toggleTheme);
+
+  // Analog Clock functionality
+  function updateClock() {
+    const now = new Date();
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    // Calculate angles (360 degrees = full rotation)
+    const hourAngle = (hours * 30) + (minutes * 0.5); // 30 degrees per hour + minute adjustment
+    const minuteAngle = minutes * 6; // 6 degrees per minute
+    const secondAngle = seconds * 6; // 6 degrees per second
+
+    // Apply rotations
+    const hourHand = document.querySelector('.hour-hand');
+    const minuteHand = document.querySelector('.minute-hand');
+    const secondHand = document.querySelector('.second-hand');
+
+    if (hourHand) hourHand.style.transform = `rotate(${hourAngle}deg)`;
+    if (minuteHand) minuteHand.style.transform = `rotate(${minuteAngle}deg)`;
+    if (secondHand) secondHand.style.transform = `rotate(${secondAngle}deg)`;
+  }
+
+  // Update clock immediately and then every second
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Background Slideshow functionality
+  const slides = document.querySelectorAll('.background-slide');
+  let currentSlide = 0;
+
+  function nextSlide() {
+    // Remove active class from current slide
+    slides[currentSlide].classList.remove('active');
+    
+    // Move to next slide (loop back to first if at end)
+    currentSlide = (currentSlide + 1) % slides.length;
+    
+    // Add active class to new slide
+    slides[currentSlide].classList.add('active');
+  }
+
+  // Change background every 8 seconds
+  setInterval(nextSlide, 8000);
 
   // Function to fetch activities from API
   async function fetchActivities() {
@@ -82,5 +145,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Initialize app
+  initializeTheme();
   fetchActivities();
 });

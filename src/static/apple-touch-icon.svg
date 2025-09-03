@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <!-- Background with rounded corners for iOS -->
+  <rect width="180" height="180" fill="#1a237e" rx="40"/>
+  
+  <!-- Shield -->
+  <path d="M90 20 L140 35 L140 90 C140 120 120 140 90 170 C60 140 40 120 40 90 L40 35 Z" fill="#ffffff" stroke="#ffd700" stroke-width="4"/>
+  
+  <!-- Inner shield -->
+  <path d="M90 30 L125 40 L125 85 C125 110 110 125 90 150 C70 125 55 110 55 85 L55 40 Z" fill="#1a237e"/>
+  
+  <!-- Book -->
+  <rect x="70" y="75" width="40" height="30" fill="#ffd700" rx="3"/>
+  <rect x="73" y="78" width="34" height="24" fill="#ffffff" rx="1"/>
+  
+  <!-- Book lines -->
+  <line x1="76" y1="85" x2="102" y2="85" stroke="#1a237e" stroke-width="1.5"/>
+  <line x1="76" y1="89" x2="102" y2="89" stroke="#1a237e" stroke-width="1.5"/>
+  <line x1="76" y1="93" x2="95" y2="93" stroke="#1a237e" stroke-width="1.5"/>
+  
+  <!-- Star -->
+  <path d="M90 45 L94 55 L105 55 L96 62 L100 72 L90 65 L80 72 L84 62 L75 55 L86 55 Z" fill="#ffd700"/>
+  
+  <!-- Graduation cap -->
+  <path d="M90 110 L75 117 L90 125 L105 117 Z" fill="#ffd700"/>
+  <rect x="88" y="110" width="4" height="12" fill="#ffd700"/>
+  <circle cx="88" cy="115" r="2" fill="#ffffff"/>
+  
+  <!-- Excellence text -->
+  <text x="90" y="140" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="10" font-weight="bold">EXCELLENCE</text>
+</svg>

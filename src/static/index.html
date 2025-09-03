@@ -4,13 +4,134 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mergington High School Activities</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="alternate icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.svg" />
+    <link rel="mask-icon" href="favicon.svg" color="#1a237e" />
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.json" />
+    
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Dynamic Background Slideshow -->
+    <div class="background-slideshow">
+      <div class="background-slide slide-learning active"></div>
+      <div class="background-slide slide-facilities"></div>
+      <div class="background-slide slide-transport"></div>
+    </div>
+    
     <header>
+      <div class="header-controls">
+        <div class="analog-clock">
+          <div class="clock-face">
+            <div class="hour-hand"></div>
+            <div class="minute-hand"></div>
+            <div class="second-hand"></div>
+            <div class="center-dot"></div>
+            <div class="hour-markers">
+              <div class="marker hour-12"></div>
+              <div class="marker hour-3"></div>
+              <div class="marker hour-6"></div>
+              <div class="marker hour-9"></div>
+            </div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <span class="sun-icon">☀️</span>
+          <span class="moon-icon">🌙</span>
+        </button>
+      </div>
+      <div class="school-logo">
+        <div class="logo-container">
+          <div class="logo-shield">
+            <div class="logo-book">
+              <div class="book-pages"></div>
+            </div>
+            <div class="logo-star"></div>
+            <div class="logo-laurel left-laurel"></div>
+            <div class="logo-laurel right-laurel"></div>
+          </div>
+          <div class="logo-banner">
+            <span class="logo-text">EXCELLENCE</span>
+          </div>
+        </div>
+      </div>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
+      <p class="school-motto">Excellence in Education, Excellence in Life</p>
     </header>
+
+    <section id="school-description" class="school-info">
+      <div class="school-content">
+        <h3>About Mergington High School</h3>
+        <p class="school-intro">
+          Founded in 1952, Mergington High School has been a cornerstone of academic excellence and community engagement for over 70 years. 
+          Located in the heart of our vibrant community, we serve students grades 9-12 with a commitment to fostering intellectual growth, 
+          character development, and lifelong learning.
+        </p>
+        
+        <div class="school-highlights">
+          <div class="highlight-item">
+            <h4>🎓 Academic Excellence</h4>
+            <p>Over 95% graduation rate with students accepted to top universities nationwide</p>
+          </div>
+          <div class="highlight-item">
+            <h4>🏆 Award-Winning Programs</h4>
+            <p>State champions in debate, robotics, and performing arts for three consecutive years</p>
+          </div>
+          <div class="highlight-item">
+            <h4>🌟 Diverse Community</h4>
+            <p>1,200+ students from diverse backgrounds creating a rich learning environment</p>
+          </div>
+          <div class="highlight-item">
+            <h4>💡 Innovation Hub</h4>
+            <p>State-of-the-art STEM labs, maker spaces, and technology integration in all classrooms</p>
+          </div>
+        </div>
+
+        <div class="fee-structure-section">
+          <div class="fee-structure-card">
+            <h4>📋 Fee Structure & Costs</h4>
+            <p>View our comprehensive fee structure including tuition, activity fees, and payment options.</p>
+            <a href="mergington-fee-structure.pdf" target="_blank" class="fee-structure-link">
+              <span class="pdf-icon">📄</span>
+              Download Fee Structure PDF
+              <span class="external-icon">🔗</span>
+            </a>
+            <p class="fee-note">Includes all extracurricular activity fees and payment plan information</p>
+          </div>
+        </div>
+
+        <p class="activities-intro">
+          Our extracurricular activities program is designed to complement our rigorous academic curriculum, 
+          providing students with opportunities to explore their passions, develop leadership skills, and build lasting friendships. 
+          From competitive sports to creative arts, academic clubs to community service organizations, 
+          there's something for every student to discover and excel in.
+        </p>
+      </div>
+    </section>
+
+    <!-- Animated Crossover Banner -->
+    <div class="crossover-banner">
+      <div class="crossover-content">
+        <span class="offer-item">🎉 EARLY BIRD SPECIAL: 20% OFF Activity Fees - Register by September 30th!</span>
+        <span class="offer-separator">•</span>
+        <span class="offer-item">📚 FREE Tutorial Sessions with Programming Class Enrollment</span>
+        <span class="offer-separator">•</span>
+        <span class="offer-item">🏆 Join 3+ Activities & Get 15% Discount on Total Fees</span>
+        <span class="offer-separator">•</span>
+        <span class="offer-item">🚌 Transportation Package: Save $200 When Bundled with Activities</span>
+        <span class="offer-separator">•</span>
+        <span class="offer-item">⭐ New Student Bonus: First Activity Registration 50% OFF</span>
+        <span class="offer-separator">•</span>
+        <span class="offer-item">🎯 Chess Club & Science Olympiad Combo - Special Rate Available</span>
+        <span class="offer-separator">•</span>
+      </div>
+    </div>
 
     <main>
       <section id="activities-container">
@@ -42,7 +163,42 @@
     </main>
 
     <footer>
-      <p>&copy; 2023 Mergington High School</p>
+      <div class="footer-content">
+        <div class="school-contact">
+          <h4>Mergington High School</h4>
+          <p>📍 1234 Education Drive, Learning Valley, CA 90210</p>
+          <p>📞 (555) 123-4567 | 📧 info@mergington.edu</p>
+        </div>
+        <div class="school-hours">
+          <h4>School Hours</h4>
+          <p>Monday - Friday: 7:30 AM - 3:30 PM</p>
+          <p>Office Hours: 7:00 AM - 4:00 PM</p>
+        </div>
+        <div class="school-social">
+          <h4>Connect With Us</h4>
+          <div class="social-links">
+            <a href="https://instagram.com/mergintonhigh" target="_blank" class="social-link instagram">
+              <div class="social-logo instagram-logo">
+                <div class="insta-outer"></div>
+                <div class="insta-inner"></div>
+                <div class="insta-dot"></div>
+              </div>
+              <span>@MergingtonHigh</span>
+            </a>
+            <a href="https://facebook.com/MergingtonHighSchool" target="_blank" class="social-link facebook">
+              <div class="social-logo facebook-logo">
+                <div class="fb-bg"></div>
+                <div class="fb-f">f</div>
+              </div>
+              <span>MergingtonHighSchool</span>
+            </a>
+          </div>
+          <p class="website-link">🌐 Visit our main website: <a href="https://mergington.edu" target="_blank">mergington.edu</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Mergington High School | Preparing Students for Tomorrow's Challenges</p>
+      </div>
     </footer>
 
     <script src="app.js"></script>

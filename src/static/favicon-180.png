@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <!-- Background -->
+  <rect width="180" height="180" fill="#1a237e" rx="40"/>
+  
+  <!-- Shield -->
+  <path d="M90 20 L140 35 L140 90 C140 120 120 140 90 170 C60 140 40 120 40 90 L40 35 Z" fill="#1a237e" stroke="#ffd700" stroke-width="6"/>
+  
+  <!-- Book -->
+  <rect x="65" y="80" width="50" height="35" fill="#ffd700" rx="4"/>
+  <rect x="70" y="85" width="40" height="25" fill="#ffffff" rx="2"/>
+  
+  <!-- Book lines -->
+  <line x1="75" y1="92" x2="105" y2="92" stroke="#1a237e" stroke-width="2"/>
+  <line x1="75" y1="97" x2="105" y2="97" stroke="#1a237e" stroke-width="2"/>
+  <line x1="75" y1="102" x2="95" y2="102" stroke="#1a237e" stroke-width="2"/>
+  
+  <!-- Star -->
+  <path d="M90 45 L95 58 L110 58 L98 68 L103 82 L90 72 L77 82 L82 68 L70 58 L85 58 Z" fill="#ffd700"/>
+  
+  <!-- Graduation cap -->
+  <path d="M90 120 L70 130 L90 140 L110 130 Z" fill="#ffd700"/>
+  <rect x="87" y="120" width="6" height="15" fill="#ffd700"/>
+  <circle cx="87" cy="125" r="3" fill="#1a237e"/>
+  
+  <!-- Excellence banner -->
+  <rect x="30" y="145" width="120" height="20" fill="#ffd700" rx="10"/>
+  <text x="90" y="158" text-anchor="middle" fill="#1a237e" font-family="Arial, sans-serif" font-size="12" font-weight="bold">EXCELLENCE</text>
+</svg>

@@ -13,6 +13,244 @@ body {
   margin: 0 auto;
   padding: 20px;
   background-color: #f5f5f5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Content overlay for readability */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Dynamic Background Slideshow */
+.background-slideshow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0.15;
+}
+
+.background-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.background-slide.active {
+  opacity: 1;
+}
+
+/* Students Learning Background */
+.slide-learning {
+  background: 
+    /* Sky */
+    linear-gradient(180deg, #87CEEB 0%, #B0E0E6 30%, #F0F8FF 100%),
+    /* School building main structure */
+    linear-gradient(90deg, transparent 10%, #8B4513 15%, #8B4513 85%, transparent 90%),
+    /* Building roof */
+    linear-gradient(90deg, transparent 10%, #654321 12%, #654321 88%, transparent 90%),
+    /* White columns */
+    repeating-linear-gradient(90deg, transparent 20%, transparent 22%, #F5F5DC 22%, #F5F5DC 24%, transparent 24%, transparent 30%),
+    /* Building windows - classroom view */
+    repeating-linear-gradient(90deg, transparent 18%, transparent 20%, #4169E1 20%, #4169E1 22%, transparent 22%, transparent 28%),
+    /* Students in classrooms (dots) */
+    radial-gradient(circle at 25% 40%, rgba(26, 35, 126, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 30% 45%, rgba(26, 35, 126, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 35% 42%, rgba(26, 35, 126, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 65% 43%, rgba(26, 35, 126, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 70% 40%, rgba(26, 35, 126, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 75% 44%, rgba(26, 35, 126, 0.4) 1px, transparent 1px),
+    /* Blackboards in classrooms */
+    repeating-linear-gradient(90deg, transparent 20%, transparent 21%, rgba(34, 50, 34, 0.3) 21%, rgba(34, 50, 34, 0.3) 22%, transparent 22%, transparent 28%),
+    /* School entrance */
+    linear-gradient(90deg, transparent 45%, #2F4F4F 47%, #2F4F4F 53%, transparent 55%),
+    /* Ground/courtyard */
+    linear-gradient(180deg, transparent 60%, #90EE90 65%, #228B22 100%);
+  background-size: 
+    100% 100%,
+    100% 35%,
+    100% 8%,
+    100% 35%,
+    100% 35%,
+    40px 40px,
+    40px 40px,
+    40px 40px,
+    40px 40px,
+    40px 40px,
+    40px 40px,
+    100% 35%,
+    100% 35%,
+    100% 100%;
+  background-position:
+    0 0,
+    0 25%,
+    0 20%,
+    0 25%,
+    0 25%,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 25%,
+    0 25%,
+    0 0;
+}
+
+/* School Facilities Background */
+.slide-facilities {
+  background:
+    /* Sky background */
+    linear-gradient(180deg, #87CEEB 0%, #B0E0E6 40%, #F0F8FF 100%),
+    /* Main building structure - brick pattern */
+    repeating-linear-gradient(0deg, #8B4513 0px, #8B4513 20px, #A0522D 20px, #A0522D 25px),
+    repeating-linear-gradient(90deg, #8B4513 0px, #8B4513 40px, #A0522D 40px, #A0522D 45px),
+    /* Library section with book shelves */
+    repeating-linear-gradient(90deg, transparent 15%, transparent 18%, rgba(139, 69, 19, 0.4) 18%, rgba(139, 69, 19, 0.4) 20%, transparent 20%, transparent 35%),
+    /* Science lab equipment */
+    radial-gradient(circle at 25% 50%, rgba(255, 215, 0, 0.4) 3px, transparent 3px),
+    radial-gradient(circle at 30% 55%, rgba(255, 0, 0, 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 35% 48%, rgba(0, 255, 0, 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 70% 52%, rgba(255, 215, 0, 0.4) 3px, transparent 3px),
+    radial-gradient(circle at 75% 47%, rgba(0, 0, 255, 0.3) 2px, transparent 2px),
+    /* Computer lab - screens */
+    repeating-linear-gradient(90deg, transparent 60%, transparent 62%, rgba(0, 0, 0, 0.3) 62%, rgba(0, 0, 0, 0.3) 64%, transparent 64%, transparent 75%),
+    /* Gymnasium equipment */
+    repeating-linear-gradient(45deg, transparent 40%, transparent 42%, rgba(255, 165, 0, 0.3) 42%, rgba(255, 165, 0, 0.3) 44%, transparent 44%, transparent 50%),
+    /* Building windows with detailed frames */
+    repeating-linear-gradient(90deg, transparent 12%, transparent 15%, rgba(135, 206, 235, 0.5) 15%, rgba(135, 206, 235, 0.5) 17%, transparent 17%, transparent 30%),
+    /* Cafeteria tables */
+    repeating-linear-gradient(0deg, transparent 70%, transparent 72%, rgba(139, 69, 19, 0.3) 72%, rgba(139, 69, 19, 0.3) 74%, transparent 74%, transparent 80%),
+    /* Ground level */
+    linear-gradient(180deg, transparent 65%, #90EE90 70%, #228B22 100%);
+  background-size:
+    100% 100%,
+    60px 60px,
+    80px 80px,
+    100% 40%,
+    100px 100px,
+    100px 100px,
+    100px 100px,
+    100px 100px,
+    100px 100px,
+    100% 40%,
+    150px 150px,
+    100% 40%,
+    100% 40%,
+    100% 100%;
+  background-position:
+    0 0,
+    0 20%,
+    0 20%,
+    0 30%,
+    0 30%,
+    0 30%,
+    0 30%,
+    0 30%,
+    0 30%,
+    0 30%,
+    0 50%,
+    0 20%,
+    0 60%,
+    0 0;
+}
+
+/* School Transportation Background */
+.slide-transport {
+  background:
+    /* Sky */
+    linear-gradient(180deg, #87CEEB 0%, #B0E0E6 50%, #F0F8FF 100%),
+    /* School building in background */
+    linear-gradient(90deg, transparent 70%, #8B4513 75%, #8B4513 95%, transparent 100%),
+    /* Building windows */
+    repeating-linear-gradient(90deg, transparent 72%, transparent 73%, rgba(135, 206, 235, 0.4) 73%, rgba(135, 206, 235, 0.4) 74%, transparent 74%, transparent 78%),
+    /* School bus #1 - main bus */
+    linear-gradient(90deg, transparent 15%, #FFD700 20%, #FFD700 45%, transparent 50%),
+    /* School bus #2 - second bus */
+    linear-gradient(90deg, transparent 5%, #FFA500 8%, #FFA500 18%, transparent 23%),
+    /* Bus windows - black rectangles */
+    repeating-linear-gradient(90deg, transparent 16%, transparent 18%, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.6) 19%, transparent 19%, transparent 22%),
+    repeating-linear-gradient(90deg, transparent 6%, transparent 8%, rgba(0, 0, 0, 0.6) 8%, rgba(0, 0, 0, 0.6) 9%, transparent 9%, transparent 11%),
+    /* Bus wheels */
+    radial-gradient(circle at 22% 75%, rgba(0, 0, 0, 0.8) 3px, transparent 3px),
+    radial-gradient(circle at 38% 75%, rgba(0, 0, 0, 0.8) 3px, transparent 3px),
+    radial-gradient(circle at 10% 75%, rgba(0, 0, 0, 0.8) 2px, transparent 2px),
+    radial-gradient(circle at 16% 75%, rgba(0, 0, 0, 0.8) 2px, transparent 2px),
+    /* Students waiting at bus stop */
+    radial-gradient(circle at 55% 70%, rgba(26, 35, 126, 0.5) 2px, transparent 2px),
+    radial-gradient(circle at 58% 72%, rgba(26, 35, 126, 0.5) 2px, transparent 2px),
+    radial-gradient(circle at 61% 69%, rgba(26, 35, 126, 0.5) 2px, transparent 2px),
+    radial-gradient(circle at 64% 71%, rgba(26, 35, 126, 0.5) 2px, transparent 2px),
+    /* Bus stop sign */
+    linear-gradient(90deg, transparent 54%, rgba(255, 255, 0, 0.7) 55%, rgba(255, 255, 0, 0.7) 56%, transparent 57%),
+    /* Road markings */
+    repeating-linear-gradient(90deg, transparent 0%, transparent 8%, rgba(255, 255, 255, 0.6) 9%, rgba(255, 255, 255, 0.6) 11%, transparent 12%, transparent 20%),
+    /* Trees and landscaping */
+    radial-gradient(ellipse at 85% 40%, rgba(34, 139, 34, 0.4) 15px, transparent 15px),
+    radial-gradient(ellipse at 90% 35%, rgba(34, 139, 34, 0.4) 12px, transparent 12px),
+    radial-gradient(ellipse at 3% 45%, rgba(34, 139, 34, 0.4) 18px, transparent 18px),
+    /* Road surface */
+    linear-gradient(180deg, transparent 70%, rgba(105, 105, 105, 0.4) 75%, rgba(105, 105, 105, 0.6) 100%);
+  background-size:
+    100% 100%,
+    100% 30%,
+    100% 30%,
+    100% 15%,
+    100% 12%,
+    100% 15%,
+    100% 12%,
+    150px 150px,
+    150px 150px,
+    150px 150px,
+    150px 150px,
+    50px 50px,
+    50px 50px,
+    50px 50px,
+    50px 50px,
+    100% 30%,
+    100% 100%,
+    80px 80px,
+    80px 80px,
+    80px 80px,
+    100% 100%;
+  background-position:
+    0 0,
+    0 20%,
+    0 20%,
+    0 60%,
+    0 65%,
+    0 60%,
+    0 65%,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 50%,
+    0 75%,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
 }
 
 header {
@@ -22,10 +260,154 @@ header {
   background-color: #1a237e;
   color: white;
   border-radius: 5px;
+  position: relative;
 }
 
 header h1 {
   margin-bottom: 10px;
+}
+
+.school-motto {
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 5px;
+  opacity: 0.9;
+}
+
+/* School Logo */
+.school-logo {
+  margin-bottom: 20px;
+}
+
+.logo-container {
+  display: inline-block;
+  position: relative;
+}
+
+.logo-shield {
+  width: 80px;
+  height: 90px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border: 3px solid #ffd700;
+  border-radius: 40px 40px 0 0;
+  position: relative;
+  margin: 0 auto 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.logo-shield::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-top: 20px solid #ffd700;
+}
+
+.logo-book {
+  width: 30px;
+  height: 20px;
+  background: #1a237e;
+  border-radius: 2px;
+  position: relative;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.book-pages {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #ffffff 0px,
+    #ffffff 2px,
+    #e0e0e0 2px,
+    #e0e0e0 3px
+  );
+  border-radius: 1px;
+}
+
+.logo-star {
+  width: 16px;
+  height: 16px;
+  background: #ffd700;
+  position: relative;
+  transform: rotate(45deg);
+  margin-bottom: 5px;
+}
+
+.logo-star::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  background: #ffd700;
+  transform: rotate(45deg);
+}
+
+.logo-star::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #ffd700;
+  transform: rotate(45deg);
+}
+
+.logo-laurel {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  top: 20px;
+}
+
+.left-laurel {
+  left: -15px;
+  background: radial-gradient(ellipse at center, #4caf50 30%, transparent 30%),
+              radial-gradient(ellipse at center, #4caf50 30%, transparent 30%);
+  background-size: 8px 6px;
+  background-position: 0 0, 4px 8px;
+  transform: rotate(-20deg);
+}
+
+.right-laurel {
+  right: -15px;
+  background: radial-gradient(ellipse at center, #4caf50 30%, transparent 30%),
+              radial-gradient(ellipse at center, #4caf50 30%, transparent 30%);
+  background-size: 8px 6px;
+  background-position: 0 0, 4px 8px;
+  transform: rotate(20deg);
+}
+
+.logo-banner {
+  background: #1a237e;
+  color: #ffd700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  border: 2px solid #ffd700;
+}
+
+.logo-text {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 main {
@@ -39,6 +421,204 @@ main {
   main {
     grid-template-columns: 2fr 1fr;
   }
+}
+
+/* School Information Section */
+.school-info {
+  margin-bottom: 30px;
+  max-width: 100%;
+}
+
+.school-content {
+  max-width: none;
+}
+
+.school-intro {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #555;
+}
+
+.activities-intro {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 25px;
+  color: #666;
+  font-style: italic;
+}
+
+.school-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.highlight-item {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #1a237e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.highlight-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.highlight-item h4 {
+  margin-bottom: 10px;
+  color: #1a237e;
+  font-size: 16px;
+}
+
+.highlight-item p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Fee Structure Section */
+.fee-structure-section {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.fee-structure-card {
+  background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(26, 35, 126, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fee-structure-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(26, 35, 126, 0.4);
+}
+
+.fee-structure-card h4 {
+  color: #ffd700;
+  margin-bottom: 15px;
+  font-size: 18px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.fee-structure-card p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.fee-structure-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  font-weight: bold;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.fee-structure-link:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  transform: scale(1.05);
+  text-decoration: none;
+  color: white;
+}
+
+.pdf-icon {
+  font-size: 18px;
+}
+
+.external-icon {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.fee-note {
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Animated Crossover Banner */
+.crossover-banner {
+  background: linear-gradient(90deg, #ff6b35, #f7931e, #ffcc02, #f7931e, #ff6b35);
+  background-size: 400% 400%;
+  animation: gradientShift 4s ease infinite;
+  color: white;
+  padding: 12px 0;
+  margin: 30px 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  border-radius: 8px;
+}
+
+.crossover-content {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: scroll 45s linear infinite;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.offer-item {
+  margin: 0 20px;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offer-separator {
+  margin: 0 30px;
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+/* Background gradient animation */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Horizontal scrolling animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Hover effect to slow down animation */
+.crossover-banner:hover .crossover-content {
+  animation-duration: 90s;
 }
 
 section {
@@ -139,6 +719,794 @@ button:hover {
 footer {
   text-align: center;
   margin-top: 30px;
-  padding: 20px;
+  padding: 30px 20px 20px;
   color: #666;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.footer-content h4 {
+  color: #1a237e;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.footer-content p {
+  margin-bottom: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  color: #777;
+}
+
+/* Social Media Links */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background: rgba(26, 35, 126, 0.05);
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  color: inherit;
+}
+
+.social-logo {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Instagram Logo */
+.instagram-logo {
+  border-radius: 8px;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.insta-outer {
+  width: 20px;
+  height: 20px;
+  border: 2px solid white;
+  border-radius: 6px;
+  position: absolute;
+}
+
+.insta-inner {
+  width: 8px;
+  height: 8px;
+  border: 2px solid white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.insta-dot {
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* Facebook Logo */
+.facebook-logo {
+  background: #1877f2;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fb-f {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
+
+.social-link.instagram:hover {
+  background: rgba(240, 148, 51, 0.1);
+}
+
+.social-link.facebook:hover {
+  background: rgba(24, 119, 242, 0.1);
+}
+
+.website-link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.website-link a {
+  color: #1a237e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.website-link a:hover {
+  text-decoration: underline;
+}
+
+/* Header Controls Container */
+.header-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Analog Clock */
+.analog-clock {
+  width: 60px;
+  height: 60px;
+}
+
+.clock-face {
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.hour-markers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.marker {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 1px;
+}
+
+.hour-12 {
+  width: 2px;
+  height: 8px;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hour-3 {
+  width: 8px;
+  height: 2px;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hour-6 {
+  width: 2px;
+  height: 8px;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hour-9 {
+  width: 8px;
+  height: 2px;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hour-hand,
+.minute-hand,
+.second-hand {
+  position: absolute;
+  background: white;
+  border-radius: 2px;
+  transform-origin: bottom center;
+  left: 50%;
+}
+
+.hour-hand {
+  width: 3px;
+  height: 18px;
+  top: 12px;
+  margin-left: -1.5px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.minute-hand {
+  width: 2px;
+  height: 24px;
+  top: 6px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.second-hand {
+  width: 1px;
+  height: 26px;
+  top: 4px;
+  margin-left: -0.5px;
+  background: #ff4444;
+  transition: transform 0.1s ease-out;
+}
+
+.center-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 16px;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.theme-toggle .moon-icon {
+  display: none;
+}
+
+/* Dark Mode Styles */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+/* Dark mode overlay */
+[data-theme="dark"] body::before {
+  background: rgba(18, 18, 18, 0.9);
+}
+
+/* Dark mode background adjustments */
+[data-theme="dark"] .background-slideshow {
+  opacity: 0.08;
+}
+
+[data-theme="dark"] .slide-learning {
+  background: 
+    /* Dark sky */
+    linear-gradient(180deg, #2C3E50 0%, #34495E 30%, #4A6FA5 100%),
+    /* Building structure */
+    linear-gradient(90deg, transparent 10%, #5D4E37 15%, #5D4E37 85%, transparent 90%),
+    linear-gradient(90deg, transparent 10%, #4A4A4A 12%, #4A4A4A 88%, transparent 90%),
+    /* Columns with purple accent */
+    repeating-linear-gradient(90deg, transparent 20%, transparent 22%, rgba(187, 134, 252, 0.6) 22%, rgba(187, 134, 252, 0.6) 24%, transparent 24%, transparent 30%),
+    /* Windows */
+    repeating-linear-gradient(90deg, transparent 18%, transparent 20%, rgba(100, 181, 246, 0.6) 20%, rgba(100, 181, 246, 0.6) 22%, transparent 22%, transparent 28%),
+    /* Students */
+    radial-gradient(circle at 25% 40%, rgba(187, 134, 252, 0.6) 1px, transparent 1px),
+    radial-gradient(circle at 30% 45%, rgba(187, 134, 252, 0.6) 1px, transparent 1px),
+    radial-gradient(circle at 35% 42%, rgba(187, 134, 252, 0.6) 1px, transparent 1px),
+    radial-gradient(circle at 65% 43%, rgba(187, 134, 252, 0.6) 1px, transparent 1px),
+    radial-gradient(circle at 70% 40%, rgba(187, 134, 252, 0.6) 1px, transparent 1px),
+    radial-gradient(circle at 75% 44%, rgba(187, 134, 252, 0.6) 1px, transparent 1px),
+    /* Blackboards */
+    repeating-linear-gradient(90deg, transparent 20%, transparent 21%, rgba(45, 45, 45, 0.6) 21%, rgba(45, 45, 45, 0.6) 22%, transparent 22%, transparent 28%),
+    /* Entrance */
+    linear-gradient(90deg, transparent 45%, #1E1E1E 47%, #1E1E1E 53%, transparent 55%),
+    /* Ground */
+    linear-gradient(180deg, transparent 60%, #2D5A2D 65%, #1B4B1B 100%);
+  background-size: 
+    100% 100%, 100% 35%, 100% 8%, 100% 35%, 100% 35%, 40px 40px, 40px 40px, 40px 40px, 40px 40px, 40px 40px, 40px 40px, 100% 35%, 100% 35%, 100% 100%;
+  background-position:
+    0 0, 0 25%, 0 20%, 0 25%, 0 25%, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 25%, 0 25%, 0 0;
+}
+
+[data-theme="dark"] .slide-facilities {
+  background:
+    /* Dark sky */
+    linear-gradient(180deg, #2C3E50 0%, #34495E 40%, #4A6FA5 100%),
+    /* Building brick - darker */
+    repeating-linear-gradient(0deg, #5D4E37 0px, #5D4E37 20px, #6B5B47 20px, #6B5B47 25px),
+    repeating-linear-gradient(90deg, #5D4E37 0px, #5D4E37 40px, #6B5B47 40px, #6B5B47 45px),
+    /* Library shelves */
+    repeating-linear-gradient(90deg, transparent 15%, transparent 18%, rgba(139, 69, 19, 0.6) 18%, rgba(139, 69, 19, 0.6) 20%, transparent 20%, transparent 35%),
+    /* Lab equipment with purple accents */
+    radial-gradient(circle at 25% 50%, rgba(255, 215, 0, 0.6) 3px, transparent 3px),
+    radial-gradient(circle at 30% 55%, rgba(187, 134, 252, 0.5) 2px, transparent 2px),
+    radial-gradient(circle at 35% 48%, rgba(129, 199, 132, 0.5) 2px, transparent 2px),
+    radial-gradient(circle at 70% 52%, rgba(255, 215, 0, 0.6) 3px, transparent 3px),
+    radial-gradient(circle at 75% 47%, rgba(100, 181, 246, 0.5) 2px, transparent 2px),
+    /* Computer screens */
+    repeating-linear-gradient(90deg, transparent 60%, transparent 62%, rgba(187, 134, 252, 0.4) 62%, rgba(187, 134, 252, 0.4) 64%, transparent 64%, transparent 75%),
+    /* Gym equipment */
+    repeating-linear-gradient(45deg, transparent 40%, transparent 42%, rgba(255, 165, 0, 0.5) 42%, rgba(255, 165, 0, 0.5) 44%, transparent 44%, transparent 50%),
+    /* Windows */
+    repeating-linear-gradient(90deg, transparent 12%, transparent 15%, rgba(100, 181, 246, 0.4) 15%, rgba(100, 181, 246, 0.4) 17%, transparent 17%, transparent 30%),
+    /* Cafeteria */
+    repeating-linear-gradient(0deg, transparent 70%, transparent 72%, rgba(139, 69, 19, 0.5) 72%, rgba(139, 69, 19, 0.5) 74%, transparent 74%, transparent 80%),
+    /* Dark ground */
+    linear-gradient(180deg, transparent 65%, #2D5A2D 70%, #1B4B1B 100%);
+  background-size:
+    100% 100%, 60px 60px, 80px 80px, 100% 40%, 100px 100px, 100px 100px, 100px 100px, 100px 100px, 100px 100px, 100% 40%, 150px 150px, 100% 40%, 100% 40%, 100% 100%;
+  background-position:
+    0 0, 0 20%, 0 20%, 0 30%, 0 30%, 0 30%, 0 30%, 0 30%, 0 30%, 0 30%, 0 50%, 0 20%, 0 60%, 0 0;
+}
+
+[data-theme="dark"] .slide-transport {
+  background:
+    /* Dark sky */
+    linear-gradient(180deg, #2C3E50 0%, #34495E 50%, #4A6FA5 100%),
+    /* School building background */
+    linear-gradient(90deg, transparent 70%, #5D4E37 75%, #5D4E37 95%, transparent 100%),
+    /* Building windows */
+    repeating-linear-gradient(90deg, transparent 72%, transparent 73%, rgba(100, 181, 246, 0.4) 73%, rgba(100, 181, 246, 0.4) 74%, transparent 74%, transparent 78%),
+    /* School buses */
+    linear-gradient(90deg, transparent 15%, #FFD700 20%, #FFD700 45%, transparent 50%),
+    linear-gradient(90deg, transparent 5%, #FFA500 8%, #FFA500 18%, transparent 23%),
+    /* Bus windows */
+    repeating-linear-gradient(90deg, transparent 16%, transparent 18%, rgba(0, 0, 0, 0.8) 18%, rgba(0, 0, 0, 0.8) 19%, transparent 19%, transparent 22%),
+    repeating-linear-gradient(90deg, transparent 6%, transparent 8%, rgba(0, 0, 0, 0.8) 8%, rgba(0, 0, 0, 0.8) 9%, transparent 9%, transparent 11%),
+    /* Bus wheels */
+    radial-gradient(circle at 22% 75%, rgba(0, 0, 0, 0.9) 3px, transparent 3px),
+    radial-gradient(circle at 38% 75%, rgba(0, 0, 0, 0.9) 3px, transparent 3px),
+    radial-gradient(circle at 10% 75%, rgba(0, 0, 0, 0.9) 2px, transparent 2px),
+    radial-gradient(circle at 16% 75%, rgba(0, 0, 0, 0.9) 2px, transparent 2px),
+    /* Students with purple accent */
+    radial-gradient(circle at 55% 70%, rgba(187, 134, 252, 0.7) 2px, transparent 2px),
+    radial-gradient(circle at 58% 72%, rgba(187, 134, 252, 0.7) 2px, transparent 2px),
+    radial-gradient(circle at 61% 69%, rgba(187, 134, 252, 0.7) 2px, transparent 2px),
+    radial-gradient(circle at 64% 71%, rgba(187, 134, 252, 0.7) 2px, transparent 2px),
+    /* Bus stop */
+    linear-gradient(90deg, transparent 54%, rgba(255, 255, 0, 0.8) 55%, rgba(255, 255, 0, 0.8) 56%, transparent 57%),
+    /* Road markings */
+    repeating-linear-gradient(90deg, transparent 0%, transparent 8%, rgba(255, 255, 255, 0.5) 9%, rgba(255, 255, 255, 0.5) 11%, transparent 12%, transparent 20%),
+    /* Dark trees */
+    radial-gradient(ellipse at 85% 40%, rgba(129, 199, 132, 0.5) 15px, transparent 15px),
+    radial-gradient(ellipse at 90% 35%, rgba(129, 199, 132, 0.5) 12px, transparent 12px),
+    radial-gradient(ellipse at 3% 45%, rgba(129, 199, 132, 0.5) 18px, transparent 18px),
+    /* Dark road */
+    linear-gradient(180deg, transparent 70%, rgba(66, 66, 66, 0.6) 75%, rgba(45, 45, 45, 0.8) 100%);
+  background-size:
+    100% 100%, 100% 30%, 100% 30%, 100% 15%, 100% 12%, 100% 15%, 100% 12%, 150px 150px, 150px 150px, 150px 150px, 150px 150px, 50px 50px, 50px 50px, 50px 50px, 50px 50px, 100% 30%, 100% 100%, 80px 80px, 80px 80px, 80px 80px, 100% 100%;
+  background-position:
+    0 0, 0 20%, 0 20%, 0 60%, 0 65%, 0 60%, 0 65%, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 50%, 0 75%, 0 0, 0 0, 0 0, 0 0;
+}
+
+[data-theme="dark"] header {
+  background-color: #1e1e1e;
+}
+
+[data-theme="dark"] section {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+}
+
+[data-theme="dark"] section h3 {
+  color: #bb86fc;
+  border-bottom-color: #333;
+}
+
+[data-theme="dark"] .activity-card {
+  background-color: #2d2d2d;
+  border-color: #444;
+}
+
+[data-theme="dark"] .activity-card h4 {
+  color: #64b5f6;
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select {
+  background-color: #2d2d2d;
+  border-color: #444;
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus {
+  border-color: #bb86fc;
+  outline: none;
+}
+
+[data-theme="dark"] button {
+  background-color: #bb86fc;
+  color: #000;
+}
+
+[data-theme="dark"] button:hover {
+  background-color: #d1c4e9;
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+  display: inline;
+}
+
+/* Dark mode clock styles */
+[data-theme="dark"] .clock-face {
+  border-color: rgba(187, 134, 252, 0.6);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .marker {
+  background: rgba(187, 134, 252, 0.8);
+}
+
+[data-theme="dark"] .hour-hand,
+[data-theme="dark"] .minute-hand {
+  background: rgba(187, 134, 252, 0.9);
+}
+
+[data-theme="dark"] .center-dot {
+  background: #bb86fc;
+}
+
+[data-theme="dark"] .success {
+  background-color: #1b5e20;
+  color: #a5d6a7;
+  border-color: #2e7d32;
+}
+
+[data-theme="dark"] .error {
+  background-color: #b71c1c;
+  color: #ef9a9a;
+  border-color: #c62828;
+}
+
+[data-theme="dark"] .info {
+  background-color: #01579b;
+  color: #81d4fa;
+  border-color: #0277bd;
+}
+
+[data-theme="dark"] footer {
+  color: #888;
+  background-color: #1e1e1e;
+}
+
+[data-theme="dark"] .school-intro,
+[data-theme="dark"] .activities-intro {
+  color: #b0b0b0;
+}
+
+[data-theme="dark"] .highlight-item {
+  background: linear-gradient(135deg, #2d2d2d, #1e1e1e);
+  border-left-color: #bb86fc;
+}
+
+[data-theme="dark"] .highlight-item h4 {
+  color: #bb86fc;
+}
+
+[data-theme="dark"] .highlight-item p {
+  color: #b0b0b0;
+}
+
+/* Dark mode fee structure */
+[data-theme="dark"] .fee-structure-card {
+  background: linear-gradient(135deg, #bb86fc 0%, #d1c4e9 100%);
+  color: #000;
+}
+
+[data-theme="dark"] .fee-structure-card h4 {
+  color: #1a237e;
+}
+
+[data-theme="dark"] .fee-structure-link {
+  background: rgba(0, 0, 0, 0.2);
+  color: #000;
+  border-color: rgba(26, 35, 126, 0.5);
+}
+
+[data-theme="dark"] .fee-structure-link:hover {
+  background: rgba(26, 35, 126, 0.3);
+  border-color: #1a237e;
+  color: #000;
+}
+
+/* Dark mode crossover banner */
+[data-theme="dark"] .crossover-banner {
+  background: linear-gradient(90deg, #bb86fc, #d1c4e9, #ffeb3b, #d1c4e9, #bb86fc);
+  background-size: 400% 400%;
+  box-shadow: 0 4px 12px rgba(187, 134, 252, 0.4);
+  color: #000;
+}
+
+[data-theme="dark"] .crossover-content {
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="dark"] .footer-content h4 {
+  color: #bb86fc;
+}
+
+[data-theme="dark"] .footer-bottom {
+  border-top-color: #333;
+}
+
+[data-theme="dark"] .footer-bottom p {
+  color: #999;
+}
+
+/* Dark mode social media */
+[data-theme="dark"] .social-link {
+  background: rgba(187, 134, 252, 0.1);
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .social-link:hover {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .social-link.instagram:hover {
+  background: rgba(240, 148, 51, 0.2);
+}
+
+[data-theme="dark"] .social-link.facebook:hover {
+  background: rgba(24, 119, 242, 0.2);
+}
+
+[data-theme="dark"] .website-link a {
+  color: #bb86fc;
+}
+
+[data-theme="dark"] .website-link a:hover {
+  color: #d1c4e9;
+}
+
+/* Dark mode logo styles */
+[data-theme="dark"] .logo-shield {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1e1e1e 100%);
+  border-color: #bb86fc;
+}
+
+[data-theme="dark"] .logo-shield::after {
+  border-top-color: #bb86fc;
+}
+
+[data-theme="dark"] .logo-book {
+  background: #bb86fc;
+}
+
+[data-theme="dark"] .book-pages {
+  background: repeating-linear-gradient(
+    to right,
+    #e0e0e0 0px,
+    #e0e0e0 2px,
+    #b0b0b0 2px,
+    #b0b0b0 3px
+  );
+}
+
+[data-theme="dark"] .logo-star {
+  background: #ffd700;
+}
+
+[data-theme="dark"] .logo-star::before,
+[data-theme="dark"] .logo-star::after {
+  background: #ffd700;
+}
+
+[data-theme="dark"] .logo-banner {
+  background: #bb86fc;
+  color: #000;
+  border-color: #ffd700;
+}
+
+[data-theme="dark"] .left-laurel,
+[data-theme="dark"] .right-laurel {
+  background: radial-gradient(ellipse at center, #81c784 30%, transparent 30%),
+              radial-gradient(ellipse at center, #81c784 30%, transparent 30%);
+  background-size: 8px 6px;
+  background-position: 0 0, 4px 8px;
+}
+
+/* Responsive design for theme toggle */
+@media (max-width: 768px) {
+  .header-controls {
+    top: 10px;
+    right: 10px;
+    gap: 10px;
+  }
+  
+  .analog-clock {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .hour-hand {
+    height: 14px;
+    top: 9px;
+  }
+  
+  .minute-hand {
+    height: 18px;
+    top: 5px;
+  }
+  
+  .second-hand {
+    height: 20px;
+    top: 3px;
+  }
+  
+  .theme-toggle {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  
+  .school-highlights {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .logo-shield {
+    width: 60px;
+    height: 70px;
+  }
+  
+  .logo-book {
+    width: 24px;
+    height: 16px;
+  }
+  
+  .logo-star {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .logo-banner {
+    font-size: 8px;
+    padding: 3px 8px;
+  }
+  
+  .left-laurel,
+  .right-laurel {
+    width: 16px;
+    height: 24px;
+    background-size: 6px 4px;
+  }
+  
+  .left-laurel {
+    left: -12px;
+  }
+  
+  .right-laurel {
+    right: -12px;
+  }
+  
+  .fee-structure-card {
+    padding: 20px;
+    margin: 0 10px;
+  }
+  
+  .fee-structure-card h4 {
+    font-size: 16px;
+  }
+  
+  .fee-structure-link {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  .pdf-icon {
+    font-size: 16px;
+  }
+  
+  .crossover-banner {
+    margin: 20px 0;
+    padding: 10px 0;
+  }
+  
+  .offer-item {
+    font-size: 14px;
+    margin: 0 15px;
+  }
+  
+  .offer-separator {
+    margin: 0 20px;
+    font-size: 18px;
+  }
+  
+  .social-links {
+    align-items: center;
+  }
+  
+  .social-link {
+    justify-content: center;
+    padding: 10px;
+  }
+  
+  .social-logo {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .fb-f {
+    font-size: 18px;
+  }
+  
+  .insta-outer {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .insta-inner {
+    width: 6px;
+    height: 6px;
+  }
 }
